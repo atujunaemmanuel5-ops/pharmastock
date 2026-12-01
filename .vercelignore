@@ -1,0 +1,12 @@
+.pytest_cache
+.git
+.vercel
+.vercel-cli-auth
+.env*
+frontend/node_modules
+frontend/dist
+frontend/.vercel-cli-auth
+frontend/.tmp-vercel-cli
+project_audit
+*.pdf
+*.log

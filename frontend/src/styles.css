@@ -317,3 +317,135 @@ input[type='range'] { width: 100%; margin: 11px 0 1px; accent-color: var(--teal)
   .checkbox-field { grid-column: auto; }
   .form-actions { align-items: flex-start; flex-direction: column; }
 }
+
+/* Clinical operations refinement: quiet surfaces, high-contrast actions, and
+   risk colors reserved for decisions that need attention. */
+:root {
+  --navy: #12384a;
+  --navy-deep: #082b3a;
+  --teal: #087f88;
+  --teal-dark: #06656f;
+  --mint: #e7f5f2;
+  --coral: #c95752;
+  --amber: #b77718;
+  --violet: #6657a5;
+  --ink: #173548;
+  --muted: #6d8390;
+  --line: #dce8ec;
+  --surface: #ffffff;
+  --shadow: 0 18px 50px rgba(16, 57, 73, .08);
+}
+
+body {
+  background:
+    radial-gradient(circle at 90% -10%, rgba(114, 207, 199, .13), transparent 28rem),
+    #f3f7f9;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  background: linear-gradient(180deg, #092f40 0%, #082838 100%);
+  box-shadow: 12px 0 36px rgba(5, 34, 48, .08);
+}
+
+.brand-logo {
+  border-color: rgba(132, 229, 218, .48);
+  color: #8ce8dc;
+  background: rgba(39, 183, 166, .16);
+}
+
+.nav-item { min-height: 44px; }
+.nav-item.active {
+  background: linear-gradient(90deg, rgba(28, 177, 164, .34), rgba(28, 177, 164, .10));
+  box-shadow: inset 3px 0 #7ce1d4, 0 8px 20px rgba(0, 0, 0, .08);
+}
+
+.main-content { background: transparent; }
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: rgba(255, 255, 255, .88);
+  box-shadow: 0 1px 0 rgba(220, 232, 236, .8), 0 9px 25px rgba(24, 63, 78, .03);
+  backdrop-filter: blur(16px);
+}
+
+.topbar-kicker, .eyebrow { color: var(--teal); }
+.connection-pill { color: #246f69; background: #edf9f6; }
+.avatar { background: linear-gradient(135deg, #167d88, #124b67); box-shadow: 0 5px 12px rgba(18, 75, 103, .18); }
+.page-content { padding-top: 34px; }
+
+.hero-strip {
+  position: relative;
+  isolation: isolate;
+  background:
+    linear-gradient(135deg, rgba(22, 137, 142, .94), rgba(13, 79, 105, .98)),
+    #0e5267;
+  box-shadow: 0 20px 38px rgba(9, 72, 91, .18);
+}
+.hero-strip::after {
+  position: absolute;
+  z-index: -1;
+  width: 420px;
+  height: 420px;
+  right: -100px;
+  top: -190px;
+  border: 1px solid rgba(186, 247, 237, .22);
+  border-radius: 50%;
+  box-shadow: 0 0 0 34px rgba(186, 247, 237, .05), 0 0 0 68px rgba(186, 247, 237, .04);
+  content: "";
+}
+.hero-strip h2 { max-width: 650px; }
+.hero-button { color: #075d67 !important; }
+
+.metric-card, .surface {
+  border-color: var(--line);
+  box-shadow: 0 10px 28px rgba(19, 58, 76, .045);
+}
+.metric-card { overflow: hidden; }
+.metric-card::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, #3db7ae, #8fe1d7);
+  content: "";
+}
+.metric-card:hover, .surface:hover {
+  box-shadow: var(--shadow);
+}
+.metric-value { color: var(--navy); }
+
+.surface { transition: box-shadow .2s ease, border-color .2s ease; }
+.section-title h2, .planning-header h2, .assistant-intro h2 { color: var(--navy); }
+.table-head { color: #728994; }
+.table-row:hover { background: #f7fbfb; }
+
+.primary-button {
+  background: linear-gradient(135deg, #098b91, #08737e);
+  box-shadow: 0 8px 16px rgba(8, 127, 136, .18);
+}
+.primary-button:hover { background: linear-gradient(135deg, #087a82, #075d6b); }
+.secondary-button { color: var(--teal-dark); border-color: #9ccfc9; background: #eff9f7; }
+.search-box:focus-within, .field:focus, .form-grid input:focus, .form-grid select:focus, .select-control:focus {
+  border-color: #5fbdb4;
+  box-shadow: 0 0 0 4px rgba(8, 127, 136, .11);
+}
+
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid rgba(8, 127, 136, .26);
+  outline-offset: 2px;
+}
+
+.decision-banner.success { color: #206f68; background: #e7f7f2; }
+.decision-banner.warning { color: #8d621b; background: #fff5df; }
+.decision-banner.danger { color: #a84441; background: #ffefed; }
+.assistant-orb { background: linear-gradient(135deg, #087f88, #2cae9e); }
+.answer-copy { border: 1px solid #ccebe5; background: linear-gradient(135deg, #f2fbf9, #eaf8f4); }
+
+@media (max-width: 760px) {
+  .sidebar { position: static; height: auto; box-shadow: none; }
+  .topbar { position: static; }
+  .page-content { padding-top: 21px; }
+}
